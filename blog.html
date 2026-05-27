@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Ultra Simple Blog</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f4f4f9;
+        }
+        .box {
+            background: white;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+        }
+        input, textarea, button {
+            width: 100%;
+            padding: 10px;
+            margin: 5px 0 15px 0;
+            box-sizing: border-box;
+        }
+        button {
+            background-color: #28a745;
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background-color 0.2s;
+        }
+        button:hover {
+            background-color: #218838;
+        }
+        .comment {
+            background: #eee;
+            padding: 5px 10px;
+            margin: 5px 0;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>📝 My Fake-Backend Blog</h1>
+
+    <div class="box">
+        <h3>🔒 Security Check</h3>
+        <p id="login-status">Status: Guest 👤</p>
+        <button id="login-btn" onclick="toggleLogin()">Log In as Author</button>
+    </div>
+
+    <div class="box">
+        <h3>Write a New Post</h3>
+        <label>Title:</label>
+        <input type="text" id="post-title" placeholder="Give it a cool title">
+        
+        <label>Content:</label>
+        <textarea id="post-content" rows="3" placeholder="Write your story here..."></textarea>
+        
+        <button onclick="createNewPost()">Publish to Feed</button>
+    </div>
+
+    <h2>Recent Posts</h2>
+    <div id="feed-container"></div>
+
+    <script>
+        let isLoggedIn = false;
+        let blogPosts = [
+            {
+                id: 1,
+                title: "Welcome to my beginner blog!",
+                content: "I removed all the complicated API stuff. Everything is running locally in your browser memory now!",
+                comments: ["Wow, so simple!", "Love this approach!"]
+            }
+        ];
+
+        function toggleLogin() {
+            isLoggedIn = !isLoggedIn;
+            
+            const statusText = document.getElementById('login-status');
+            const btn = document.getElementById('login-btn');
+
+            if (isLoggedIn) {
+                statusText.
